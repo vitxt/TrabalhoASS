@@ -480,19 +480,6 @@ Tabelas envolvidas no UC-004:
 
 
 
-
----
-
-## Organização no Jira (tarefas e responsáveis)
-Tabela com TASK-001 a TASK-012, responsável (Vitor ou Arthur), estado (Done) e funcionalidade.
-
-**Exemplo:**
-
-TASK-004 — Arthur Spirandelli — Done — Publicação de vaga (UC-004, RF-004) ← caso de uso apresentado.
-
-----
-
-
 ## Concluído, pendente e problemas
 
 **Concluído:** 
