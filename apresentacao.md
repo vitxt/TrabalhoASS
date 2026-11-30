@@ -465,31 +465,6 @@ Passo a passo ao vivo:
 
 ---
 
-## Integração — Front-end
-
-**Interface:** Modal "Publicar Nova Vaga de Campanha (RF-004)" — `frontend/index.html`.
-
-Trecho que envia a requisição — `frontend/app.js` (evento submit do formulário, fetch POST para ${API_URL}/campaigns com Content-Type: application/json e corpo em JSON).
-
----
-
-
-## Integração — Back-end
-
-- Endpoint: POST /api/campaigns — backend/src/routes/campaigns.js.
-
-- Recebe company_id, title, description, niche, budget_gross, deadline, requirements.
-
-- Valida campos obrigatórios (senão retorna HTTP 400).
-
-- Insere na tabela campaigns.
-
-- Aplica regra RN-001 (comissão 12,5%) nos endpoints de listagem/detalhe.
-
-- Responde JSON com dados da campanha criada (id, status: 'aberta', platform_fee, 
-net_budget_for_creator).
-
----
 
 ## Integração — Banco de dados
 SGBD: SQLite (backend/data.sqlite).
