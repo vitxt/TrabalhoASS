@@ -3,7 +3,7 @@ marp: true
 theme: default
 paginate: true
 backgroundColor: #F7FAFC
-footer: Análise de Sistemas de Softwere
+
 
 style: |
   @import url('https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,200..900;1,200..900&display=swap');
@@ -236,7 +236,7 @@ Imagine um **aplicativo que conecta empresas a influenciadores digitais**.
 - Do lado de outro, tem o **influenciador** que cria conteúdo (vídeos, fotos, posts).
 - No meio, tem a **plataforma**, que funciona como um intermediário seguro: ela publica vagas, guarda o dinheiro até o trabalho ser entregue e aprovado, e depois libera o pagamento.
 
-É um **marketplace de campanhas publicitárias** — uma vitrine onde empresas anunciam o que precisam e influenciadores se candidatam.
+É um **marketplace de campanhas publicitárias**, uma vitrine onde empresas anunciam o que precisam e influenciadores se candidatam.
 
 
 ---
