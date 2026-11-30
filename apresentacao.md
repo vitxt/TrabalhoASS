@@ -279,9 +279,10 @@ Permitir que a empresa anunciante crie e disponibilize no hub de oportunidades u
 
 **Atores envolvidos**
 
-**Contratante (Empresa):** Ator principal; publica a vaga.
-**Sistema (Plataforma):** Valida campos, calcula comissão e publica no catálogo.
-**Contratado (Influenciador):** Ator secundário; visualiza e candidata-se.
+- **Contratante (Empresa):** Ator principal; publica a vaga.
+
+- **Sistema (Plataforma):** Valida campos, calcula comissão e publica no catálogo.
+- **Contratado (Influenciador):** Ator secundário; visualiza e candidata-se.
 
 </div>
 
@@ -289,8 +290,9 @@ Permitir que a empresa anunciante crie e disponibilize no hub de oportunidades u
 
 **Pré-condições**
 
-Contratante autenticado com perfil ativo.
-Sessão válida do usuário logado no front-end.
+- Contratante autenticado com perfil ativo.
+
+- Sessão válida do usuário logado no front-end.
 
 </div>
 
@@ -320,12 +322,12 @@ Sessão válida do usuário logado no front-end.
 
 **Alternativos:**
 
-**Alt 1:** Encerramento ou edição da vaga antes de firmar contrato.
+- **Alt 1:** Encerramento ou edição da vaga antes de firmar contrato.
 Exceções:
 
-**E1:** Orçamento bruto não informado ou inválido → HTTP 400.
+- **E1:** Orçamento bruto não informado ou inválido → HTTP 400.
 
-**E2:** Data limite anterior à data presente → impedido com alerta.
+- **E2:** Data limite anterior à data presente → impedido com alerta.
 
 </div>
 
@@ -333,11 +335,11 @@ Exceções:
 
 **Pós-condições**
 
-Vaga visível para toda a base de influenciadores.
+- Vaga visível para toda a base de influenciadores.
 
-Vaga armazenada na tabela campaigns do SQLite.
+- Vaga armazenada na tabela campaigns do SQLite.
 
-Valor líquido calculado e exposto na resposta da API.
+- Valor líquido calculado e exposto na resposta da API.
 
 </div>
 
@@ -363,8 +365,9 @@ Valor líquido calculado e exposto na resposta da API.
 
 **Como foram implementadas:**
 
-**Back-end:** ao listar/detalhar campanhas, calcula platform_fee = gross × 0,125 e net_budget = gross − fee.
-**Front-end:** calculadora em tempo real no modal de nova vaga mostra taxa e valor líquido ao digitar o orçamento.
+- **Back-end:** ao listar/detalhar campanhas, calcula platform_fee = gross × 0,125 e net_budget = gross − fee.
+
+- **Front-end:** calculadora em tempo real no modal de nova vaga mostra taxa e valor líquido ao digitar o orçamento.
 
 ---
 
@@ -381,7 +384,10 @@ Valor líquido calculado e exposto na resposta da API.
 ---
 
 ## Diagrama de sequência
-Diagrama Mermaid mostrando: Usuário → Interface → API REST → Controlador → Banco de Dados → Resposta → Interface.
+
+**Diagrama Mermaid mostrando:**
+
+Usuário → Interface → API REST → Controlador → Banco de Dados → Resposta → Interface.
 
 **Interações consideradas:**
 
@@ -469,17 +475,18 @@ Trecho que envia a requisição — `frontend/app.js` (evento submit do formulá
 
 
 ## Integração — Back-end
-Endpoint: POST /api/campaigns — backend/src/routes/campaigns.js.
 
-Recebe company_id, title, description, niche, budget_gross, deadline, requirements.
+- Endpoint: POST /api/campaigns — backend/src/routes/campaigns.js.
 
-Valida campos obrigatórios (senão retorna HTTP 400).
+- Recebe company_id, title, description, niche, budget_gross, deadline, requirements.
 
-Insere na tabela campaigns.
+- Valida campos obrigatórios (senão retorna HTTP 400).
 
-Aplica regra RN-001 (comissão 12,5%) nos endpoints de listagem/detalhe.
+- Insere na tabela campaigns.
 
-Responde JSON com dados da campanha criada (id, status: 'aberta', platform_fee, 
+- Aplica regra RN-001 (comissão 12,5%) nos endpoints de listagem/detalhe.
+
+- Responde JSON com dados da campanha criada (id, status: 'aberta', platform_fee, 
 net_budget_for_creator).
 
 ---
