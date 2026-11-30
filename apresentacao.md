@@ -225,9 +225,19 @@ Vitor Teodoro Correa - 143757
 
 **Plataforma de Conexão entre Empresas e Influenciadores / Criadores de Conteúdo**
 
-**O que é:**
+
 
 Um SaaS marketplace que conecta empresas (Contratantes) a influenciadores digitais (Contratados).
+
+
+Imagine um **aplicativo que conecta empresas a influenciadores digitais**.
+
+- Do lado de um, tem a **empresa** que quer divulgar um produto ou serviço.
+- Do lado de outro, tem o **influenciador** que cria conteúdo (vídeos, fotos, posts).
+- No meio, tem a **plataforma**, que funciona como um intermediário seguro: ela publica vagas, guarda o dinheiro até o trabalho ser entregue e aprovado, e depois libera o pagamento.
+
+É um **marketplace de campanhas publicitárias** — uma vitrine onde empresas anunciam o que precisam e influenciadores se candidatam.
+
 
 ---
 
@@ -261,16 +271,30 @@ Permitir que a empresa anunciante crie e disponibilize no hub de oportunidades u
 
 ---
 
-## Atores envolvidos
+## Atores envolvidos e Pré-condições
+
+<div class="columns">
+
+<div>
+
+**Atores envolvidos**
+
 **Contratante (Empresa):** Ator principal; publica a vaga.
 **Sistema (Plataforma):** Valida campos, calcula comissão e publica no catálogo.
 **Contratado (Influenciador):** Ator secundário; visualiza e candidata-se.
 
----
+</div>
 
-## Pré-condições
+<div>
+
+**Pré-condições**
+
 Contratante autenticado com perfil ativo.
 Sessão válida do usuário logado no front-end.
+
+</div>
+
+</div>
 
 ---
 
@@ -286,7 +310,13 @@ Sessão válida do usuário logado no front-end.
 
 ---
 
-## Fluxos alternativos e exceções
+## Fluxos alternativos e Pós-condições
+
+
+
+<div class="columns">
+
+<div>
 
 **Alternativos:**
 
@@ -294,17 +324,26 @@ Sessão válida do usuário logado no front-end.
 Exceções:
 
 **E1:** Orçamento bruto não informado ou inválido → HTTP 400.
+
 **E2:** Data limite anterior à data presente → impedido com alerta.
 
----
+</div>
 
-## Pós-condições
+<div>
+
+**Pós-condições**
 
 Vaga visível para toda a base de influenciadores.
 
 Vaga armazenada na tabela campaigns do SQLite.
 
 Valor líquido calculado e exposto na resposta da API.
+
+</div>
+
+</div>
+
+
 
 ---
 
@@ -367,25 +406,43 @@ Diagrama Mermaid mostrando: Usuário → Interface → API REST → Controlador 
 
 ---
 
-## Onde as classes estão implementadas (Back-end)
-Tabela com:
 
+<div class="columns">
+
+<div>
+
+## Onde as classes estão implementadas (Back-end)/ (Front-end)
+
+
+**Beck-end**
 - **Classe** → Responsabilidade → Arquivo → Relacionamentos
-- **Campaign** → `backend/src/database.js` (linha 85)
-- **User** → `backend/src/database.js` (linha 40)
-- **Proposal** → `backend/src/database.js` (linha 101)
+- **Campaign** → `backend/src/database.js` 
+- **User** → `backend/src/database.js` 
+- **Proposal** → `backend/src/database.js` 
 - **Campaign Controller** → `backend/src/routes/campaigns.js`
 - **Database** → `backend/src/database.js`
 
----
 
-## Onde as classes estão implementadas (Front-end)
+</div>
+
+<div>
+
+**Front-end**
+
 Interface SPA que consome a API e renderiza vagas.
 
-**Arquivo:** `frontend/app.js` (chama fetch(/api/campaigns)).
-**Arquivo:** `frontend/index.html` (modal "Publicar Nova Vaga").
+- **Arquivo:** `frontend/app.js` (chama fetch(/api/campaigns)).
+- **Arquivo:** `frontend/index.html` (modal "Publicar Nova Vaga").
+
+
+</div>
+
+</div>
+
 
 ---
+
+
 
 ## Demonstração do funcionamento (fluxo completo)
 Passo a passo ao vivo:
@@ -467,19 +524,29 @@ Integração front-end/back-end exigiu ajuste de CORS e base URL da API.
 Gateway de pagamentos (PCI-DSS) simulado como mock.
 Validação de CPF/CNPJ e criptografia AES-256 simplificadas no MVP.
 
+
+
 ---
 
-## Branches, commits e Pull Requests
+## Branches, commits e Pull Requests e Contribuição por integrante
+
+<div class="columns">
+
+<div>
+
+**Branches, commits e Pull Requests**
+
 Trabalho desenvolvido diretamente na branch main.
 
 Não houve PRs formais (organização por tarefas no Jira + commits descritivos no Git).
 
 Commits relacionados: dc1650d, 34664e0, 4a02a83, 6709c4a, 8a19aff ("fim do trabalho").
 
----
+</div>
 
-## Contribuição por integrante
-**Integrante Partes desenvolvidas**
+<div>
+
+**Contribuição por integrante**
 
 Vitor Teodoro Correa (RA 143757)	UC-001, UC-003, UC-005, UC-007, UC-009, UC-011, UC-012 (~50%)
 
@@ -487,7 +554,13 @@ Arthur Spirandelli (RA 144136)	UC-002, UC-004, UC-006, UC-008, UC-010 (~50%)
 
 Ambos integraram front-end, back-end e documentação, com revisão mútua.
 
+
+</div>
+
+</div>
+
 ---
+
 
 ## Conclusão
 **A demonstração conectou o que foi:**
